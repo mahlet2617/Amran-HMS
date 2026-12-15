@@ -1,0 +1,374 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background-color: #f4f7fb;
+    color: #334155;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ================= HEADER & NAVBAR ================= */
+.header {
+    width: 100%;
+    height: 85px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    padding: 0 6%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.06);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo img {
+    height: 60px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-left: auto;
+}
+
+.navbar a {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    white-space: nowrap;
+    text-decoration: none;
+    color: #0f3c5a;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 14px;
+    border-radius: 999px;
+    transition: color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.navbar a::after {
+    content: "";
+    position: absolute;
+    right: 14px;
+    bottom: 5px;
+    left: 14px;
+    height: 2px;
+    background: #0284c7;
+    border-radius: 2px;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.25s ease;
+}
+
+.navbar a:hover {
+    color: #0284c7;
+    background: #e0f2fe;
+    box-shadow: 0 5px 14px rgba(2, 132, 199, 0.16);
+    transform: translateY(-2px) scale(1.04);
+}
+
+.navbar a:hover::after,
+.navbar a:focus-visible::after {
+    transform: scaleX(1);
+}
+
+.navbar a.active {
+    color: #ffffff;
+    background: #0284c7;
+    box-shadow: 0 5px 15px rgba(2, 132, 199, 0.28);
+}
+
+.navbar a.active::after {
+    transform: scaleX(1);
+    background: #ffffff;
+}
+
+.navbar a:focus-visible {
+    outline: 3px solid rgba(2, 132, 199, 0.35);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navbar a,
+    .navbar a::after {
+        transition: none;
+    }
+}
+
+/* ================= PATIENT LOGIN BUTTON (አዲስ የተጨመረ) ================= */
+.header-action {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    top: 50%;
+    right: 6%;
+    flex-shrink: 0;
+    transform: translateY(-50%);
+}
+
+.btn-nav-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    padding: 9px 20px;
+    background: linear-gradient(135deg, #0284c7, #0f3c5a);
+    color: #ffffff !important;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(2, 132, 199, 0.3);
+}
+
+.btn-nav-login:hover {
+    background: linear-gradient(135deg, #0369a1, #0a2540);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(2, 132, 199, 0.5);
+}
+
+/* ================= HERO HEADER ================= */
+.services-hero {
+    background: linear-gradient(135deg, #0f3c5a, #0284c7);
+    color: #ffffff;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.services-hero h1 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.services-hero p {
+    font-size: 1.1rem;
+    max-width: 750px;
+    margin: 0 auto;
+    color: #e0f2fe;
+    line-height: 1.6;
+    font-weight: 300;
+}
+
+/* ================= SERVICES GRID ================= */
+.container {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 20px;
+    flex: 1;
+    width: 100%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title h2 {
+    font-size: 2rem;
+    color: #0f3c5a;
+    margin-bottom: 8px;
+}
+
+.section-title p {
+    color: #64748b;
+    font-size: 1rem;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+/* ================= SERVICE CARD ================= */
+.service-card {
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Card Image Container */
+.card-img-holder {
+    width: 100%;
+    height: 220px;
+    background-color: #e2e8f0;
+    overflow: hidden;
+}
+
+.card-img-holder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.service-card:hover .card-img-holder img {
+    transform: scale(1.05);
+}
+
+/* Card Content */
+.card-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-body h3 {
+    font-size: 1.3rem;
+    color: #0f3c5a;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.card-body p {
+    font-size: 0.95rem;
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.card-link {
+    text-decoration: none;
+    color: #0284c7;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: gap 0.2s;
+}
+
+.card-link:hover {
+    gap: 8px;
+    color: #0369a1;
+}
+
+/* ================= CTA APPOINTMENT BANNER ================= */
+.cta-banner {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 50px 30px;
+    text-align: center;
+    margin: 70px auto 40px;
+    max-width: 1160px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+}
+
+.cta-banner h2 {
+    font-size: 1.8rem;
+    color: #0f3c5a;
+    margin-bottom: 12px;
+}
+
+.cta-banner p {
+    font-size: 1rem;
+    color: #64748b;
+    max-width: 700px;
+    margin: 0 auto 25px;
+    line-height: 1.7;
+}
+
+.btn-appointment {
+    display: inline-block;
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 14px 35px;
+    border-radius: 50px;
+    box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35);
+    transition: 0.3s;
+}
+
+.btn-appointment:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(2, 132, 199, 0.5);
+}
+
+/* ================= FOOTER ================= */
+footer {
+    background: #0f3c5a;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 25px;
+    font-size: 0.9rem;
+    margin-top: auto;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+    .header {
+        height: auto;
+        padding: 15px 5%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 10px 14px;
+    }
+
+    .navbar {
+        width: 100%;
+        flex-basis: 100%;
+        margin-left: 0;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 8px;
+        overflow-x: auto;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        overscroll-behavior-x: contain;
+        scroll-behavior: smooth;
+    }
+
+    .navbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .header-action {
+        top: 15px;
+        right: 5%;
+        margin-top: 0;
+        transform: none;
+    }
+
+    .services-hero h1 {
+        font-size: 1.8rem;
+    }
+}

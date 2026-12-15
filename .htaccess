@@ -1,0 +1,16 @@
+Options -MultiViews
+RewriteEngine On
+RewriteBase /task2/
+
+# Redirect direct .html requests to clean URLs
+RewriteCond %{THE_REQUEST} \s/+task2/(.+?)\.html(?:[?\s]) [NC]
+RewriteRule ^(.+)\.html$ /task2/$1 [R=301,L,NE]
+
+# If file or directory exists directly, serve it
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Internally map clean URLs to .html files
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+?)/?$ $1.html [END]

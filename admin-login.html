@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin &amp; Staff Login - AMRAN Hospital</title>
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="site.css">
+    <script src="site.js" defer></script>
+</head>
+<body data-portal-mode="admin">
+    <header class="header">
+        <a href="welcome.html" class="logo" aria-label="AMRAN Hospital home">
+            <img src="images/logo.jpg.png" alt="AMRAN Hospital Logo" onerror="this.src='images/logo.png'">
+        </a>
+        <nav class="navbar" id="site-navigation" aria-label="Main navigation">
+            <a href="welcome.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="appointment.html">Book Appointment</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <div class="header-action">
+            <a href="admin-login.html" class="btn-nav-admin" aria-current="page">🔐 Admin Login</a>
+            <a href="login.html" class="btn-nav-login">👤 Patient Login</a>
+        </div>
+    </header>
+
+    <section class="login-hero admin-hero-banner">
+        <h1>🛡️ Hospital Administration &amp; Staff Portal</h1>
+        <p>Authorized access for Hospital Administrators, Attending Doctors, and Medical Receptionists.</p>
+    </section>
+
+    <main class="container">
+        <div class="admin-portal-alert">
+            <div class="alert-icon">🔐</div>
+            <div class="alert-content">
+                <strong>Restricted Staff &amp; Administrator Access</strong>
+                <span>Sign in with your staff account to view patient records, manage schedules, appointments, and clinic operations.</span>
+            </div>
+        </div>
+
+        <div class="portal-grid">
+            <section class="portal-info" aria-labelledby="admin-portal-heading">
+                <h2 id="admin-portal-heading">Role-Based Hospital Governance</h2>
+                <p class="lead-text">Server-enforced permissions ensure each hospital role has the exact access required for safe clinical operations.</p>
+
+                <div class="feature-card">
+                    <div class="feature-icon" aria-hidden="true">👑</div>
+                    <div class="feature-text">
+                        <h3>Administrator</h3>
+                        <p>Full directory of patients (name, age, phone, address, DOB), staff accounts, departments, schedules, and audit logs.</p>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon" aria-hidden="true">🩺</div>
+                    <div class="feature-text">
+                        <h3>Attending Doctor</h3>
+                        <p>Manage assigned patient schedules, consultation visits, clinical diagnoses, and prescriptions.</p>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon" aria-hidden="true">📋</div>
+                    <div class="feature-text">
+                        <h3>Reception Desk</h3>
+                        <p>Register walk-in patients, confirm bookings, check-in arrivals, and manage clinic queues.</p>
+                    </div>
+                </div>
+
+                <div class="help-box">
+                    Are you a patient looking to book an appointment?<br>
+                    <a href="login.html">Go to Patient Login &amp; Registration &rarr;</a>
+                </div>
+            </section>
+
+            <section class="login-card admin-login-card" aria-label="Admin and staff sign in">
+                <div class="admin-card-badge">🛡️ STAFF AUTHENTICATION</div>
+                <h2>Admin &amp; Staff Sign In</h2>
+                <p class="subtitle">Enter your hospital email and password to open your dashboard</p>
+
+                <form id="loginForm" data-auth="/api/v1/auth/login" data-portal-role="admin" method="POST">
+                    <div class="input-group">
+                        <label for="email">Staff / Admin Email</label>
+                        <div class="input-box">
+                            <input type="email" id="email" name="email" placeholder="admin@amran.com" autocomplete="email" required>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <div class="input-box">
+                            <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+                            <button class="password-toggle" type="button" aria-label="Show password" aria-controls="password">👁</button>
+                        </div>
+                    </div>
+                    <div class="remember-forgot">
+                        <label><input type="checkbox" id="remember" name="remember"> Remember email</label>
+                        <a href="reset-password.html">Forgot Password?</a>
+                    </div>
+                    <p id="message" class="message" aria-live="polite"></p>
+                    <button class="submit-button admin-submit-btn" type="submit" id="submitLoginBtn">Sign In to Dashboard</button>
+                </form>
+
+                <p class="portal-switch-note">
+                    Patient? <a href="login.html">Sign in or Create Patient Account</a>
+                </p>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 AMRAN Hospital. All rights reserved. Your health is our mission.</p>
+    </footer>
+    <script src="login.js"></script>
+</body>
+</html>

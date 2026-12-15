@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - AMRAN Hospital</title>
+    <link rel="stylesheet" href="amran.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="about.css">
+    <link rel="stylesheet" href="site.css">
+    <script src="site.js" defer></script>
+</head>
+<body>
+
+    <!-- Header Navigation Bar -->
+        <header class="header">
+        <div class="logo">
+            <a href="welcome.html" aria-label="AMRAN Hospital home">
+                <img src="images/logo.jpg.png" alt="AMRAN Hospital Logo" onerror="this.src='images/logo.png'">
+            </a>
+        </div>
+        <nav class="navbar" id="site-navigation" aria-label="Main navigation">
+            <a href="welcome.html">Home</a>
+            <a href="about.html" class="active">About</a>
+            <a href="services.html">Services</a>
+            <a href="appointment.html">Book Appointment</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <div class="header-action">
+            <a href="admin-login.html" class="btn-nav-admin" title="Hospital Staff &amp; Administrator Login">🔐 Admin Login</a>
+            <a href="login.html" class="btn-nav-login">👤 Patient Login</a>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="about-hero">
+        <h1>About AMRAN Hospital</h1>
+        <p>Dedicated to providing compassionate care, clinical excellence, and state-of-the-art healthcare solutions for you and your family.</p>
+    </section>
+
+    <!-- Main Container -->
+    <main class="container">
+
+        <!-- Story -->
+        <section class="story-card">
+            <h2>Our Story & Dedication</h2>
+            <p>
+                Welcome to AMRAN Hospital. Founded on the principle that exceptional healthcare should be compassionate, accessible, and uncompromising in quality, our hospital has evolved into a premier multidisciplinary medical institution.
+            </p>
+            <p>
+                Every day, our dedicated team of medical specialists, surgeons, nurses, and support personnel work with one unified mission: to restore health, bring comfort, and guide patients through every stage of their healthcare journey with dignity and respect.
+            </p>
+        </section>
+
+        <!-- Mission & Vision -->
+        <section class="mv-grid">
+            <div class="mv-card">
+                <div class="mv-icon">🎯</div>
+                <h3>Our Mission</h3>
+                <p>
+                    To deliver patient-centered, reliable, and advanced medical services with heartfelt compassion. We strive to provide timely diagnoses, innovative therapies, and continuous healing in a safe and supportive environment.
+                </p>
+            </div>
+
+            <div class="mv-card">
+                <div class="mv-icon">👁️</div>
+                <h3>Our Vision</h3>
+                <p>
+                    To be the leading and most trusted healthcare center in the region, recognized for clinical excellence, ethical integrity, and setting benchmarks in patient satisfaction and community well-being.
+                </p>
+            </div>
+        </section>
+
+        <!-- Values -->
+        <section class="values-section">
+            <div class="section-header">
+                <h2>Our Core Values</h2>
+                <p>The pillars that guide our everyday care and medical practice</p>
+            </div>
+
+            <div class="values-grid">
+                <div class="value-box">
+                    <span class="icon">❤️</span>
+                    <h4>Compassion</h4>
+                    <p>Treating every patient like family with warmth, empathy, and personalized attention.</p>
+                </div>
+
+                <div class="value-box">
+                    <span class="icon">⭐</span>
+                    <h4>Excellence</h4>
+                    <p>Adhering to strict international medical standards and modern clinical technologies.</p>
+                </div>
+
+                <div class="value-box">
+                    <span class="icon">🛡️</span>
+                    <h4>Trust & Integrity</h4>
+                    <p>Upholding transparency, strict patient privacy, and honest ethical care in all treatments.</p>
+                </div>
+
+                <div class="value-box">
+                    <span class="icon">🤝</span>
+                    <h4>Teamwork</h4>
+                    <p>Fostering collaborative medicine across departments to ensure the best patient outcomes.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats -->
+        <section class="stats-banner">
+            <div class="stat-item">
+                <h3>15+</h3>
+                <p>Years of Service</p>
+            </div>
+            <div class="stat-item">
+                <h3>50+</h3>
+                <p>Expert Doctors</p>
+            </div>
+            <div class="stat-item">
+                <h3>25,000+</h3>
+                <p>Patients Cared For</p>
+            </div>
+            <div class="stat-item">
+                <h3>24/7</h3>
+                <p>Emergency Availability</p>
+            </div>
+        </section>
+
+        <!-- Call to Action (ቀጥተኛ ሊንኮች) -->
+        <section class="cta-banner">
+            <h2>Ready to Receive World-Class Care?</h2>
+            <p>Our experienced healthcare staff is always ready to assist you and your family.</p>
+            
+            <div class="cta-buttons">
+                <a href="services.html" class="btn btn-primary">Explore Our Services</a>
+                <a href="contact.html" class="btn btn-secondary">Contact Our Team</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 AMRAN Hospital. All rights reserved. Your health is our mission.</p>
+    </footer>
+
+    <!-- Universal Navigation Script -->
+    <script>
+        (function() {
+            var isStaticOrDirect = window.location.protocol === 'file:' || 
+                                   window.location.port === '5500' || 
+                                   window.location.pathname.endsWith('.html');
+            if (isStaticOrDirect) {
+                document.querySelectorAll('a[href]').forEach(function(link) {
+                    var href = link.getAttribute('href');
+                    if (href && !href.startsWith('http') && !href.startsWith('#') && !href.startsWith('mailto:') && !href.startsWith('tel:') && !href.includes('.')) {
+                        link.setAttribute('href', href + '.html');
+                    }
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

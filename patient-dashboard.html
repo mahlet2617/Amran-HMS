@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Portal Dashboard - AMRAN Hospital</title>
+    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="site.js" defer></script>
+    <script src="patient-dashboard.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <a href="welcome.html" class="logo" aria-label="AMRAN Hospital home">
+            <img src="images/logo.jpg.png" alt="AMRAN Hospital Logo" onerror="this.src='images/logo.png'">
+        </a>
+        <nav class="navbar" id="site-navigation" aria-label="Main navigation">
+            <a href="welcome.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="appointment.html">Book Appointment</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <div class="header-action">
+            <a href="login.html" class="btn-nav-login">👤 Patient Login</a>
+        </div>
+    </header>
+
+    <section class="dash-hero">
+        <div class="dash-hero-info">
+            <span class="dash-role-badge">👤 Patient Health Portal</span>
+            <h1 id="patientWelcomeTitle">Welcome Back</h1>
+            <p id="patientWelcomeSubtitle">Manage your personal health profile, upcoming appointments, and clinical records.</p>
+        </div>
+        <div class="dash-hero-actions">
+            <a href="appointment.html" class="btn-gold-dash">📅 Book New Appointment</a>
+            <button type="button" class="btn-primary-dash" id="patientLogoutBtn">Logout</button>
+        </div>
+    </section>
+
+    <main class="dash-main">
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-icon">📅</div>
+                <div>
+                    <div class="kpi-value" id="kpiUpcoming">0</div>
+                    <div class="kpi-label">Active Appointments</div>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon green">✅</div>
+                <div>
+                    <div class="kpi-value" id="kpiCompleted">0</div>
+                    <div class="kpi-label">Completed Visits</div>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon purple">📋</div>
+                <div>
+                    <div class="kpi-value" id="kpiRecords">0</div>
+                    <div class="kpi-label">Medical Records</div>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon gold">🎂</div>
+                <div>
+                    <div class="kpi-value" id="kpiAge">--</div>
+                    <div class="kpi-label">Registered Age</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dash-tabs" role="tablist">
+            <button class="dash-tab active" type="button" data-tab="profile">👤 My Profile</button>
+            <button class="dash-tab" type="button" data-tab="appointments">📅 My Appointments</button>
+            <button class="dash-tab" type="button" data-tab="records">📋 Medical Records &amp; Prescriptions</button>
+        </div>
+
+        <!-- Tab 1: Profile -->
+        <section class="dash-panel" id="tab-profile">
+            <div class="panel-card">
+                <div class="panel-header">
+                    <div>
+                        <h2>Personal Information</h2>
+                        <p>Keep your contact details, age, date of birth, and address up to date for clinic visits.</p>
+                    </div>
+                </div>
+                <form id="patientProfileForm">
+                    <div class="dash-form-grid">
+                        <div class="form-field">
+                            <label for="profFullName">Full Name</label>
+                            <input type="text" id="profFullName" readonly>
+                        </div>
+                        <div class="form-field">
+                            <label for="profEmail">Email Address</label>
+                            <input type="email" id="profEmail" readonly>
+                        </div>
+                        <div class="form-field">
+                            <label for="profPhone">Phone Number</label>
+                            <input type="tel" id="profPhone" name="phone" placeholder="+251 9...">
+                        </div>
+                        <div class="form-field">
+                            <label for="profDob">Date of Birth</label>
+                            <input type="date" id="profDob" name="dateOfBirth">
+                        </div>
+                        <div class="form-field">
+                            <label for="profAge">Age</label>
+                            <input type="number" id="profAge" name="age" min="0" max="150" placeholder="Age">
+                        </div>
+                        <div class="form-field">
+                            <label for="profAddress">Address</label>
+                            <input type="text" id="profAddress" name="address" placeholder="Street, Sub-city, City">
+                        </div>
+                        <div class="form-field">
+                            <label for="profEmergency">Emergency Contact</label>
+                            <input type="text" id="profEmergency" name="emergencyContact" placeholder="Name &amp; Phone">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary-dash">💾 Save Profile Updates</button>
+                    <div id="profileFeedback" class="feedback-banner" aria-live="polite"></div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Tab 2: Appointments -->
+        <section class="dash-panel" id="tab-appointments" hidden>
+            <div class="panel-card">
+                <div class="panel-header">
+                    <div>
+                        <h2>My Appointments</h2>
+                        <p>Track appointment confirmations or cancel upcoming requests.</p>
+                    </div>
+                    <a href="appointment.html" class="btn-primary-dash">+ Request Appointment</a>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date &amp; Time (UTC)</th>
+                                <th>Service</th>
+                                <th>Doctor</th>
+                                <th>Status</th>
+                                <th>Reason</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patientAppointmentsBody">
+                            <tr><td colspan="6" class="empty-state">Loading your appointments...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="apptFeedback" class="feedback-banner" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <!-- Tab 3: Medical Records -->
+        <section class="dash-panel" id="tab-records" hidden>
+            <div class="panel-card">
+                <div class="panel-header">
+                    <div>
+                        <h2>Medical Records &amp; Prescriptions</h2>
+                        <p>Consultations, clinical diagnoses, and medications prescribed by your doctors.</p>
+                    </div>
+                </div>
+                <div id="patientRecordsContainer">
+                    <p class="empty-state">Loading your medical records...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 AMRAN Hospital. All rights reserved. Your health is our mission.</p>
+    </footer>
+</body>
+</html>

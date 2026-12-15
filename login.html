@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Login &amp; Registration - AMRAN Hospital</title>
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="site.css">
+    <script src="site.js" defer></script>
+</head>
+<body data-portal-mode="patient">
+    <header class="header">
+        <a href="welcome.html" class="logo" aria-label="AMRAN Hospital home">
+            <img src="images/logo.jpg.png" alt="AMRAN Hospital Logo" onerror="this.src='images/logo.png'">
+        </a>
+        <nav class="navbar" id="site-navigation" aria-label="Main navigation">
+            <a href="welcome.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="appointment.html">Book Appointment</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <div class="header-action">
+            <a href="admin-login.html" class="btn-nav-admin" id="headerAdminBtn" title="Hospital Staff &amp; Administrator Login">🔐 Admin Login</a>
+            <a href="login.html" class="btn-nav-login" id="headerPatientBtn" aria-current="page">👤 Patient Login</a>
+        </div>
+    </header>
+
+    <section class="login-hero">
+        <h1 id="portalHeaderTitle">Patient Portal</h1>
+        <p id="portalHeaderSubtitle">Sign in or create your patient account to manage your profile, book appointments, and view medical records.</p>
+    </section>
+
+    <main class="container">
+        <div class="portal-grid">
+            <section class="portal-info" aria-labelledby="portal-heading">
+                <h2 id="portal-heading">Secure Healthcare Access</h2>
+                <p class="lead-text">AMRAN Hospital’s patient portal lets you securely access your personal health profile and appointments anytime.</p>
+
+                <div class="feature-card">
+                    <div class="feature-icon" aria-hidden="true">📋</div>
+                    <div class="feature-text">
+                        <h3>Diagnostic Reports</h3>
+                        <p>View laboratory tests and diagnostic findings 24/7.</p>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon" aria-hidden="true">📅</div>
+                    <div class="feature-text">
+                        <h3>Doctor Appointments</h3>
+                        <p>Book consultations and view upcoming doctor visits.</p>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon" aria-hidden="true">💊</div>
+                    <div class="feature-text">
+                        <h3>Pharmacy Prescriptions</h3>
+                        <p>Track prescription refills and medical treatments.</p>
+                    </div>
+                </div>
+
+                <div class="help-box">
+                    Hospital Staff or Administrator?<br>
+                    <a href="admin-login.html">Sign in at the Admin &amp; Staff Portal &rarr;</a><br>
+                    Helpdesk: <a href="contact.html">(+251) 919-262626</a>
+                </div>
+            </section>
+
+            <section class="login-card" aria-label="Patient account">
+                <div class="auth-tabs" role="tablist" aria-label="Account access">
+                    <button class="tab-btn active" id="signin-tab" type="button" role="tab"
+                            aria-selected="true" aria-controls="signin-panel" data-panel="signin-panel">
+                        Patient Sign In
+                    </button>
+                    <button class="tab-btn" id="signup-tab" type="button" role="tab"
+                            aria-selected="false" aria-controls="signup-panel" data-panel="signup-panel" tabindex="-1">
+                        Create Account
+                    </button>
+                </div>
+
+                <div class="auth-panel active" id="signin-panel" role="tabpanel" aria-labelledby="signin-tab">
+                    <h2 id="signinHeading">Patient Sign In</h2>
+                    <p class="subtitle" id="signinSubtitle">Please enter your registered patient email and password</p>
+                    <form id="loginForm" data-auth="/api/v1/auth/login" data-portal-role="patient" method="POST">
+                        <div class="input-group">
+                            <label for="email">Email Address</label>
+                            <div class="input-box">
+                                <input type="email" id="email" name="email" placeholder="patient@example.com" autocomplete="email" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="password">Password</label>
+                            <div class="input-box">
+                                <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+                                <button class="password-toggle" type="button" aria-label="Show password" aria-controls="password">👁</button>
+                            </div>
+                        </div>
+                        <div class="remember-forgot">
+                            <label><input type="checkbox" id="remember" name="remember"> Remember me</label>
+                            <a href="reset-password.html">Forgot Password?</a>
+                        </div>
+                        <p id="message" class="message" aria-live="polite"></p>
+                        <button class="submit-button" type="submit" id="submitLoginBtn">Sign In to Patient Portal</button>
+                    </form>
+                </div>
+
+                <div class="auth-panel" id="signup-panel" role="tabpanel" aria-labelledby="signup-tab" hidden>
+                    <h2>Create Patient Account</h2>
+                    <p class="subtitle">Please fill in your personal details to register</p>
+                    <form id="registerForm" data-auth="/api/v1/auth/register" method="POST">
+                        <div class="input-group">
+                            <label for="full-name">Full Name *</label>
+                            
+                            <div class="input-box">
+                                <input type="text" id="full-name" name="full_name" placeholder="e.g. Smith John Walker" autocomplete="name" required>
+                            </div>
+                        </div>
+                        <div class="input-row-2">
+                            <div class="input-group">
+                                <label for="signup-email">Email Address *</label>
+                                <div class="input-box">
+                                    <input type="email" id="signup-email" name="email" placeholder="patient@example.com" autocomplete="email" required>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="phone">Phone Number *</label>
+                                <div class="input-box">
+                                    <input type="tel" id="phone" name="phone" placeholder="+251 9..." autocomplete="tel" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="input-row-2">
+                            <div class="input-group">
+                                <label for="date-of-birth">Date of Birth *</label>
+                                <div class="input-box">
+                                    <input type="date" id="date-of-birth" name="date_of_birth" autocomplete="bday" required>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="age">Age *</label>
+                                <div class="input-box">
+                                    <input type="number" id="age" name="age" min="0" max="150" placeholder="Auto or enter age" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="address">Address *</label>
+                            <div class="input-box">
+                                <input type="text" id="address" name="address" placeholder="e.g. Bole Sub-city, Addis Ababa" autocomplete="street-address" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="emergency-contact">Emergency Contact (Optional)</label>
+                            <div class="input-box">
+                                <input type="text" id="emergency-contact" name="emergency_contact" placeholder="Name &amp; Phone e.g. Abebe (+251 9...)">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="signup-password">Create Password * (min 8 chars)</label>
+                            <div class="input-box">
+                                <input type="password" id="signup-password" name="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required>
+                                <button class="password-toggle" type="button" aria-label="Show password" aria-controls="signup-password">👁</button>
+                            </div>
+                        </div>
+                        <p class="message auth-message" aria-live="polite"></p>
+                        <button class="submit-button" type="submit">Create Account</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 AMRAN Hospital. All rights reserved. Your health is our mission.</p>
+    </footer>
+    <script src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Registration - AMRAN Hospital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="signup.css">
+    <link rel="stylesheet" href="site.css">
+    <script src="site.js" defer></script>
+</head>
+<body data-portal-mode="patient">
+
+    <!-- Header Navigation Bar -->
+    <header class="header">
+        <a href="welcome.html" class="logo">
+            <img src="images/logo.jpg.png" alt="AMRAN Hospital Logo" onerror="this.onerror=null; this.src='images/logo.png';">
+        </a>
+        <nav class="navbar">
+            <a href="welcome.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="appointment.html">Book Appointment</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <div class="header-action">
+            <a href="admin-login.html" class="btn-nav-admin" title="Hospital Staff &amp; Administrator Login">🔐 Admin Login</a>
+            <a href="login.html" class="btn-nav-login">👤 Patient Login</a>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="signup-hero">
+        <h1>Patient Registration</h1>
+        <p>Create your personal account to access electronic medical records and manage appointments.</p>
+    </section>
+
+    <!-- Main Container -->
+    <main class="container">
+        <div class="signup-card">
+            <h2>Create Patient Account</h2>
+            <p class="subtitle">Please fill in your details to register</p>
+
+            <form data-auth="/api/v1/auth/register" method="POST">
+                <div class="form-group">
+                    <label for="fullname">Full Name *</label>
+                    <div class="input-box">
+                        <input type="text" id="fullname" name="full_name" placeholder="e.g. Mahlet Tadele Mulatu" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <div class="input-box">
+                        <input type="email" id="email" name="email" placeholder="patient@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <div class="input-box">
+                        <input type="tel" id="phone" name="phone" placeholder="+251 9..." required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="date-of-birth">Date of Birth *</label>
+                    <div class="input-box">
+                        <input type="date" id="date-of-birth" name="date_of_birth" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Age *</label>
+                    <div class="input-box">
+                        <input type="number" id="age" name="age" min="0" max="150" placeholder="Auto or enter age" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address *</label>
+                    <div class="input-box">
+                        <input type="text" id="address" name="address" placeholder="e.g. Bole Sub-city, Addis Ababa" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="emergency-contact">Emergency Contact (Optional)</label>
+                    <div class="input-box">
+                        <input type="text" id="emergency-contact" name="emergency_contact" placeholder="Name &amp; Phone">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Create Password * (min 8 chars)</label>
+                    <div class="input-box">
+                        <input type="password" id="password" name="password" placeholder="At least 8 characters" minlength="8" required>
+                    </div>
+                </div>
+
+                <p class="auth-message message" aria-live="polite"></p>
+                <button type="submit">Register Account</button>
+
+                <div class="login-link">
+                    <p>
+                        Already have an account?
+                        <a href="login.html">Patient Login here</a>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </main>
+    <script src="login.js" defer></script>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 AMRAN Hospital. All rights reserved. Your health is our mission.</p>
+    </footer>
+
+</body>
+</html>

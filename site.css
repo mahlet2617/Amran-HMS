@@ -1,0 +1,284 @@
+:root {
+    --amran-navy: #0f3c5a;
+    --amran-blue: #0284c7;
+    --amran-light-blue: #e0f2fe;
+    --amran-border: #e2e8f0;
+    --amran-gold: #f59e0b;
+    --amran-dark: #0b1e2d;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+}
+
+.header {
+    position: sticky;
+    top: 0;
+    left: auto;
+    z-index: 1000;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "brand navigation login";
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    height: auto;
+    min-height: 82px;
+    padding: 10px clamp(16px, 4vw, 56px);
+    background: #ffffff;
+    box-shadow: 0 3px 18px rgba(15, 60, 90, 0.09);
+}
+
+.logo {
+    grid-area: brand;
+    justify-self: start;
+    min-width: 0;
+}
+
+.logo a {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    display: block;
+    width: auto;
+    height: 54px;
+    max-width: 190px;
+    object-fit: contain;
+}
+
+.navbar {
+    grid-area: navigation;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: center;
+    gap: clamp(2px, 0.65vw, 12px);
+    width: auto;
+    margin: 0;
+    overflow: visible;
+    white-space: normal;
+}
+
+.navbar a {
+    padding: 9px 12px;
+    color: var(--amran-navy);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    border-radius: 999px;
+    transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.navbar a:hover,
+.navbar a:focus-visible {
+    color: var(--amran-blue);
+    background: var(--amran-light-blue);
+}
+
+.navbar a.active {
+    color: #ffffff;
+    background: var(--amran-blue);
+}
+
+.header-action {
+    position: static;
+    top: auto;
+    right: auto;
+    grid-area: login;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    transform: none;
+}
+
+.btn-nav-admin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    padding: 9px 16px;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: #f59e0b !important;
+    border: 1.5px solid #d97706;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13.5px;
+    border-radius: 999px;
+    transition: all 0.25s ease;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+    cursor: pointer;
+}
+
+.btn-nav-admin:hover {
+    background: #f59e0b;
+    color: #0f172a !important;
+    border-color: #b45309;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4);
+}
+
+.btn-nav-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    padding: 9px 18px;
+    background: linear-gradient(135deg, #0284c7, #0f3c5a);
+    color: #ffffff !important;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13.5px;
+    border-radius: 999px;
+    transition: all 0.25s ease;
+    box-shadow: 0 2px 8px rgba(2, 132, 199, 0.3);
+    cursor: pointer;
+}
+
+.btn-nav-login:hover {
+    background: linear-gradient(135deg, #0369a1, #0a2540);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.45);
+}
+
+.logged-user-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    color: #0f3c5a;
+    border: 1px solid #cbd5e1;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.logged-user-pill:hover {
+    background: #e0f2fe;
+    border-color: #0284c7;
+}
+
+.logged-user-pill small {
+    color: #0284c7;
+    font-weight: 700;
+}
+
+.btn-nav-logout {
+    padding: 8px 15px;
+    background: #ef4444;
+    color: #ffffff;
+    border: none;
+    border-radius: 999px;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-nav-logout:hover {
+    background: #dc2626;
+}
+
+.menu-toggle {
+    display: none;
+    grid-area: toggle;
+    width: 44px;
+    height: 42px;
+    padding: 9px;
+    border: 1px solid var(--amran-border);
+    border-radius: 10px;
+    background: #ffffff;
+    color: var(--amran-navy);
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    margin: 4px 0;
+    border-radius: 2px;
+    background: currentColor;
+}
+
+.menu-toggle:focus-visible,
+.header a:focus-visible {
+    outline: 3px solid rgba(2, 132, 199, 0.4);
+    outline-offset: 3px;
+}
+
+.navbar[hidden],
+.menu-toggle[hidden] {
+    display: none !important;
+}
+
+footer {
+    background: var(--amran-navy);
+    color: #e2e8f0;
+}
+
+@media (max-width: 980px) {
+    .header {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "brand login"
+            "toggle toggle"
+            "navigation navigation";
+        gap: 8px 14px;
+        min-height: 72px;
+        padding: 10px clamp(16px, 5vw, 36px);
+    }
+
+    .logo img {
+        height: 44px;
+        max-width: 150px;
+    }
+
+    .header-action {
+        gap: 6px;
+    }
+
+    .btn-nav-admin,
+    .btn-nav-login {
+        padding: 7px 12px;
+        font-size: 12.5px;
+    }
+
+    .menu-toggle:not([hidden]) {
+        display: block;
+        justify-self: end;
+    }
+
+    .navbar {
+        flex-direction: column;
+        align-items: stretch;
+        justify-self: stretch;
+        gap: 4px;
+        width: 100%;
+        margin: 0;
+        padding: 4px 0 0;
+    }
+
+    .navbar a {
+        justify-content: flex-start;
+        width: 100%;
+        padding: 11px 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navbar a {
+        transition: none;
+    }
+}

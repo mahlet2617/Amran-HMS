@@ -1,0 +1,829 @@
+/* ==========================================================================
+   AMRAN HOSPITAL - MASTER STYLESHEET (amran.css)
+   Includes: Global, Welcome, About, Services, Auth (Login/Signup), Contact, Appointment
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+/* 1. GLOBAL RESET & BASE STYLES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #f4f7fb;
+    color: #334155;
+}
+
+/* 2. UNIVERSAL NAVBAR & HEADER (ለሁሉም ገጾች የጋራ የሆነ) */
+.header {
+    width: 100%;
+    height: 85px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    padding: 0 6%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo img {
+    height: 65px;
+    width: auto;
+    object-fit: contain;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-left: auto;
+}
+
+.navbar a {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    white-space: nowrap;
+    text-decoration: none;
+    color: #0f3c5a;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 14px;
+    border-radius: 999px;
+    transition: color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.navbar a::after {
+    content: "";
+    position: absolute;
+    right: 14px;
+    bottom: 5px;
+    left: 14px;
+    height: 2px;
+    background: #0284c7;
+    border-radius: 2px;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.25s ease;
+}
+
+.navbar a:hover {
+    color: #0284c7;
+    background: #e0f2fe;
+    box-shadow: 0 5px 14px rgba(2, 132, 199, 0.16);
+    transform: translateY(-2px) scale(1.04);
+}
+
+.navbar a:hover::after,
+.navbar a:focus-visible::after {
+    transform: scaleX(1);
+}
+
+.navbar a.active {
+    color: #ffffff;
+    background: #0284c7;
+    box-shadow: 0 5px 15px rgba(2, 132, 199, 0.28);
+}
+
+.navbar a.active::after {
+    transform: scaleX(1);
+    background: #ffffff;
+}
+
+.navbar a:focus-visible {
+    outline: 3px solid rgba(2, 132, 199, 0.35);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navbar a,
+    .navbar a::after {
+        transition: none;
+    }
+}
+
+.header-action {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    top: 50%;
+    right: 6%;
+    flex-shrink: 0;
+    transform: translateY(-50%);
+}
+
+.btn-nav-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    padding: 9px 20px;
+    background: linear-gradient(135deg, #0284c7, #0f3c5a);
+    color: #ffffff !important;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(2, 132, 199, 0.3);
+}
+
+.btn-nav-login:hover {
+    background: linear-gradient(135deg, #0369a1, #0a2540);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(2, 132, 199, 0.5);
+}
+
+/* Welcome ገጽ ላይ ሙሉ የጀርባ ፎቶ እንዲኖረው */
+body.welcome-page,
+.welcome-hero-bg {
+    background:
+        linear-gradient(
+            rgba(15, 60, 90, 0.72),
+            rgba(15, 60, 90, 0.72)
+        ),
+        url("images/amran\ hospital.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.hero-section {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 130px 20px 60px;
+    text-align: center;
+}
+
+/* Glassmorphism Welcome Card */
+.welcome-card {
+    max-width: 880px;
+    background: rgba(15, 60, 90, 0.60);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 24px;
+    padding: 50px 40px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.welcome-card h1 {
+    color: #ffffff;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.welcome-card p {
+    color: #e0f2fe;
+    font-size: 1.15rem;
+    line-height: 1.85;
+    margin-bottom: 35px;
+    font-style: italic;
+    font-weight: 300;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Common Buttons */
+.btn {
+    text-decoration: none;
+    padding: 13px 32px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    color: #ffffff;
+    box-shadow: 0 6px 20px rgba(2, 132, 199, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(2, 132, 199, 0.6);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-3px);
+}
+
+/* ==========================================================================
+   4. COMMON PAGE HERO BANNER (About, Services, Contact, Appointment)
+   ========================================================================== */
+.hero,
+.page-banner,
+.contact-hero {
+    background: linear-gradient(135deg, #0f3c5a, #0284c7);
+    color: #ffffff;
+    text-align: center;
+    padding: 130px 20px 60px;
+}
+
+.hero h1,
+.page-banner h1,
+.contact-hero h1 {
+    font-size: 2.3rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.hero p,
+.page-banner p,
+.contact-hero p {
+    font-size: 1.05rem;
+    color: #e0f2fe;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   5. SERVICES PAGE (services.html)
+   ========================================================================== */
+.services-container {
+    max-width: 1200px;
+    margin: -35px auto 60px;
+    padding: 0 20px;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 35px 28px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 10px 30px rgba(15, 60, 90, 0.06);
+    transition: all 0.3s ease;
+    text-align: left;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(2, 132, 199, 0.16);
+    border-color: #38bdf8;
+}
+
+.service-icon {
+    width: 60px;
+    height: 60px;
+    background: #e0f2fe;
+    color: #0284c7;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    color: #0f3c5a;
+    font-size: 1.35rem;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: #64748b;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* ==========================================================================
+   6. ABOUT US PAGE (about.html)
+   ========================================================================== */
+.about-section {
+    max-width: 1150px;
+    margin: -35px auto 60px;
+    padding: 0 20px;
+}
+
+.about-intro-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 45px 35px;
+    box-shadow: 0 10px 30px rgba(15, 60, 90, 0.08);
+    border: 1px solid #e2e8f0;
+    margin-bottom: 40px;
+    line-height: 1.8;
+}
+
+.about-intro-card h2 {
+    color: #0f3c5a;
+    margin-bottom: 15px;
+    font-size: 1.8rem;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.value-box {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 25px;
+    border-top: 4px solid #0284c7;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+}
+
+.value-box h3 {
+    color: #0f3c5a;
+    margin-bottom: 10px;
+}
+
+/* ==========================================================================
+   7. AUTHENTICATION PAGES (login.php & signup.html)
+   ========================================================================== */
+.auth-page {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 20px 60px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 480px;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 42px 35px;
+    box-shadow: 0 15px 40px rgba(15, 60, 90, 0.12);
+    border: 1px solid #e2e8f0;
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-header h2 {
+    color: #0f3c5a;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.auth-header p {
+    color: #64748b;
+    font-size: 0.95rem;
+    margin-top: 6px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f3c5a;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #1e293b;
+    background-color: #f8fafc;
+    outline: none;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #0284c7;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.15);
+}
+
+.btn-auth-submit {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #0284c7, #0f3c5a);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(2, 132, 199, 0.35);
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.btn-auth-submit:hover {
+    background: linear-gradient(135deg, #0369a1, #0a2540);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(2, 132, 199, 0.5);
+}
+
+.auth-footer-links {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.auth-footer-links a {
+    color: #0284c7;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-footer-links a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   8. CONTACT US PAGE (contact.html)
+   ========================================================================== */
+.contact-container {
+    max-width: 1100px;
+    margin: -35px auto 60px;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 35px;
+}
+
+.contact-info-card,
+.contact-form-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 40px 32px;
+    box-shadow: 0 12px 35px rgba(15, 60, 90, 0.08);
+    border: 1px solid #e2e8f0;
+}
+
+.contact-info-card h3,
+.contact-form-card h3 {
+    color: #0f3c5a;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.info-item .icon {
+    font-size: 22px;
+    color: #0284c7;
+}
+
+.contact-page .container {
+    max-width: 1180px;
+    margin: 50px auto;
+    flex: 1;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 35px;
+}
+
+.info-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.info-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(15, 60, 90, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(15, 60, 90, 0.12);
+}
+
+.info-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #e0f2fe;
+    color: #0284c7;
+    font-size: 1.5rem;
+}
+
+.info-content h3 {
+    margin-bottom: 6px;
+    color: #0f3c5a;
+    font-size: 1.15rem;
+}
+
+.info-content p {
+    color: #64748b;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.emergency-banner {
+    padding: 22px;
+    border: 1px solid #fecdd3;
+    border-radius: 16px;
+    background: #fff1f2;
+    text-align: center;
+}
+
+.emergency-banner h4 {
+    margin-bottom: 5px;
+    color: #e11d48;
+    font-size: 1.1rem;
+}
+
+.emergency-banner p {
+    color: #9f1239;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.form-card {
+    padding: 40px 35px;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(15, 60, 90, 0.08);
+}
+
+.form-card h2 {
+    margin-bottom: 8px;
+    color: #0f3c5a;
+    font-size: 1.8rem;
+}
+
+.form-card .form-subtitle {
+    margin-bottom: 30px;
+    color: #64748b;
+    font-size: 0.95rem;
+}
+
+.form-card .form-group input,
+.form-card .form-group select,
+.form-card .form-group textarea {
+    color: #0f3c5a;
+    background: #f8fafc;
+}
+
+.form-card .form-group input:focus,
+.form-card .form-group select:focus,
+.form-card .form-group textarea:focus {
+    border-color: #0284c7;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.12);
+}
+
+.form-card .form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.btn-submit {
+    width: 100%;
+    min-height: 50px;
+    border: 0;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35);
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(2, 132, 199, 0.5);
+}
+
+.btn-submit:disabled {
+    cursor: wait;
+    opacity: 0.75;
+}
+
+.form-success-msg {
+    display: none;
+    margin-top: 15px;
+    padding: 14px;
+    border: 1px solid #a7f3d0;
+    border-radius: 10px;
+    background: #ecfdf5;
+    color: #065f46;
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+/* ==========================================================================
+   9. APPOINTMENT CARD (appointment.html)
+   ========================================================================== */
+.container {
+    width: 100%;
+    margin: -35px auto 60px;
+    padding: 0 20px;
+    position: relative;
+    z-index: 10;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 40px 35px;
+    box-shadow: 0 15px 35px rgba(15, 60, 90, 0.12);
+    border: 1px solid #e2e8f0;
+}
+
+.card h2 {
+    color: #0f3c5a;
+    font-size: 1.7rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.card .subtitle {
+    color: #64748b;
+    font-size: 0.95rem;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.card button[type="submit"] {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #0284c7, #0f3c5a);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(2, 132, 199, 0.35);
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.card button[type="submit"]:hover {
+    background: linear-gradient(135deg, #0369a1, #0a2540);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(2, 132, 199, 0.5);
+}
+
+/* ==========================================================================
+   10. UNIVERSAL FOOTER (ለሁሉም ገጾች ግርጌ)
+   ========================================================================== */
+footer {
+    background: rgba(10, 30, 50, 0.96);
+    color: #cbd5e1;
+    text-align: center;
+    padding: 22px;
+    font-size: 0.9rem;
+    margin-top: auto;
+}
+
+/* ==========================================================================
+   11. RESPONSIVE DESIGN (ለሞባይል እና ታብሌት ስክሪን)
+   ========================================================================== */
+@media (max-width: 900px) {
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    .header {
+        height: auto;
+        padding: 15px 5%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 10px 14px;
+    }
+
+    .navbar {
+        width: 100%;
+        flex-basis: 100%;
+        margin-left: 0;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 8px;
+        overflow-x: auto;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        overscroll-behavior-x: contain;
+        scroll-behavior: smooth;
+    }
+
+    .navbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .header-action {
+        top: 15px;
+        right: 5%;
+        transform: none;
+    }
+
+    .hero-section,
+    .hero,
+    .page-banner,
+    .contact-hero,
+    .auth-page {
+        padding-top: 175px;
+    }
+
+    .welcome-card {
+        padding: 35px 20px;
+    }
+
+    .welcome-card h1 {
+        font-size: 1.8rem;
+    }
+
+    div[style*="grid-template-columns"] {
+        grid-template-columns: 1fr !important;
+        gap: 0 !important;
+    }
+}

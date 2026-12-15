@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMRAN Hospital - Leading Healthcare &amp; Medical Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="welcome.css">
+    <link rel="stylesheet" href="site.css">
+    <script src="site.js" defer></script>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="logo">
+            <a href="welcome.html">
+                <img src="images/logo.jpg.png" alt="AMRAN Hospital Logo" onerror="this.src='images/logo.png'">
+            </a>
+        </div>
+        <nav class="navbar" id="site-navigation" aria-label="Main navigation">
+            <a href="welcome.html" class="active">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="appointment.html">Book Appointment</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <div class="header-action">
+            <a href="admin-login.html" class="btn-nav-admin" id="navAdminBtn" title="Hospital Staff &amp; Administrator Login">🔐 Admin Login</a>
+            <a href="login.html" class="btn-nav-login" id="navLoginBtn">👤 Patient Login</a>
+        </div>
+    </header>
+
+    <!-- Main Hero Section (Open, breathable design with direct view of the Hospital Background) -->
+    <main class="hero-section">
+        <div class="hero-container-open">
+
+            <!-- Top Emergency & Excellence Status Badges -->
+            <div class="hero-badge-group">
+                <span class="hero-badge">🏥 Excellence in Compassionate Healthcare</span>
+                <span class="hero-live-status">
+                    <span class="live-dot"></span>
+                    24/7 Emergency &amp; Trauma Ready
+                </span>
+            </div>
+
+            <!-- Prominent Hero Headline -->
+            <h1 class="hero-title">Welcome to AMRAN Hospital</h1>
+            <p class="hero-subtitle">Advanced Medicine • Compassionate Care • 24/7 Critical Services</p>
+            <div class="title-accent-line"></div>
+
+            <!-- Engaging Hospital Summary Description (No blocking card container) -->
+            <p class="hero-description">
+                Where your health, comfort, and recovery are our highest priorities. 
+                AMRAN Hospital combines experienced medical specialists, cutting-edge diagnostic laboratories, 
+                and modern surgical facilities to provide reliable, family-centered healthcare at every stage of your life.
+            </p>
+
+            <!-- Hero Action Buttons including Admin & Emergency Access -->
+            <div class="hero-buttons">
+                <a href="appointment.html" class="btn btn-primary pulse-btn">📅 Book Appointment</a>
+                <a href="admin-login.html" class="btn btn-admin-hero">🔐 Admin &amp; Staff Portal</a>
+                <a href="services.html" class="btn btn-secondary">Explore Services</a>
+                <a href="tel:991" class="btn btn-emergency">🚑 Emergency: 991</a>
+            </div>
+
+            <!-- Floating Quick Stats Ribbon -->
+            <div class="hero-metrics-ribbon">
+                <div class="metric-item">
+                    <span class="metric-icon">🚑</span>
+                    <div class="metric-text">
+                        <strong>24/7 Open</strong>
+                        <span>Trauma &amp; Ambulance</span>
+                    </div>
+                </div>
+                <div class="metric-divider"></div>
+                <div class="metric-item">
+                    <span class="metric-icon">🩺</span>
+                    <div class="metric-text">
+                        <strong>50+ Specialists</strong>
+                        <span>Senior Physicians</span>
+                    </div>
+                </div>
+                <div class="metric-divider"></div>
+                <div class="metric-item">
+                    <span class="metric-icon">🛏️</span>
+                    <div class="metric-text">
+                        <strong>150+ Beds</strong>
+                        <span>Modern Clean Wards</span>
+                    </div>
+                </div>
+                <div class="metric-divider"></div>
+                <div class="metric-item">
+                    <span class="metric-icon">🔬</span>
+                    <div class="metric-text">
+                        <strong>ISO Certified</strong>
+                        <span>Automated Diagnostics</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Hospital System Capabilities & Modules Section (ተጨማሪ የሆስፒታል ሲስተም ፊቸሮች) -->
+    <section class="hospital-system-section">
+        <div class="section-heading-box">
+            <span class="sub-badge">Hospital Management Infrastructure</span>
+            <h2>Integrated Clinical &amp; Hospital Systems</h2>
+            <p>Our digital healthcare management system ensures seamless patient care, instant clinical coordination, and strict medical privacy.</p>
+        </div>
+
+        <div class="system-features-grid">
+
+            <!-- Feature 1: Emergency & Critical Care -->
+            <div class="system-feature-card">
+                <div class="feature-icon-wrapper emergency-glow">🚨</div>
+                <div class="feature-card-body">
+                    <h3>24/7 Emergency &amp; Trauma Center</h3>
+                    <p>Fully equipped resuscitation units, rapid triage assessment, and immediate on-call surgical emergency teams.</p>
+                    <ul class="feature-bullet-list">
+                        <li>Direct ambulance dispatch hotline (991)</li>
+                        <li>Priority pediatric &amp; cardiac emergency triage</li>
+                        <li>On-site emergency transfusion supplies</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Feature 2: Outpatient & Specialty Clinics -->
+            <div class="system-feature-card">
+                <div class="feature-icon-wrapper">👨‍⚕️</div>
+                <div class="feature-card-body">
+                    <h3>Specialist Doctor Schedules &amp; Roster</h3>
+                    <p>Transparent weekly working rosters for all attending doctors across cardiology, pediatrics, internal medicine, and orthopedics.</p>
+                    <ul class="feature-bullet-list">
+                        <li>Conflict-free atomic appointment booking</li>
+                        <li>Doctor availability lookup by day &amp; shift</li>
+                        <li>Automated reschedule &amp; cancellation policies</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Feature 3: Smart Diagnostic Laboratory -->
+            <div class="system-feature-card">
+                <div class="feature-icon-wrapper">🔬</div>
+                <div class="feature-card-body">
+                    <h3>Digital Laboratory Information System</h3>
+                    <p>Automated pathology analyzers providing fast, verified medical test results linked directly to your patient records.</p>
+                    <ul class="feature-bullet-list">
+                        <li>Comprehensive blood chemistry &amp; hematology</li>
+                        <li>Digital imaging: Ultrasound, Digital X-Ray</li>
+                        <li>Confidential online results access</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Feature 4: Hospital Pharmacy & Prescriptions -->
+            <div class="system-feature-card">
+                <div class="feature-icon-wrapper">💊</div>
+                <div class="feature-card-body">
+                    <h3>Central Hospital Pharmacy</h3>
+                    <p>Direct electronic prescriptions (e-Rx) sent from doctors to pharmacists for safe, dosage-checked medication dispensing.</p>
+                    <ul class="feature-bullet-list">
+                        <li>24/7 essential &amp; chronic medicine availability</li>
+                        <li>Dosage verification &amp; interaction checks</li>
+                        <li>Digital prescription history &amp; refills</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Feature 5: Inpatient & ICU Management -->
+       
+            <div class="system-feature-card">
+                <div class="feature-icon-wrapper">🛏️</div>
+                <div class="feature-card-body">
+                    <h3>Inpatient Wards &amp; ICU Care</h3>
+                    <p>Comfortable, sanitized patient rooms, private recovery suites, and continuous telemetry monitoring in our Intensive Care Unit.</p>
+                    <ul class="feature-bullet-list">
+                        <li>Round-the-clock specialized nursing care</li>
+                        <li>Sterile post-operative recovery bays</li>
+                        <li>Nutritional meal plans supervised by dietitians</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Feature 6: Admin & Role-Based Security Hub -->
+            <div class="system-feature-card admin-highlight-card">
+                <div class="feature-icon-wrapper admin-glow">🛡️</div>
+                <div class="feature-card-body">
+                    <div class="card-role-tag">Administrative Suite</div>
+                    <h3>Multi-Role Hospital Governance</h3>
+                    <p>Enterprise server-side Role-Based Access Control (RBAC) safeguarding patient confidentiality and hospital efficiency.</p>
+                    <ul class="feature-bullet-list">
+                        <li>Admin: Staff management, schedules, audit logs</li>
+                        <li>Receptionist: Patient check-ins &amp; appointment queues</li>
+                        <li>Doctor: Patient visits, clinical notes &amp; diagnoses</li>
+                    </ul>
+                    <a href="admin-login.html" class="admin-feature-link">Access Administrator Portal &rarr;</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Interactive Department Schedule & Doctor Roster Explorer (የክፍሎችና የዶክተሮች መረጃ ማሳያ) -->
+    <section class="roster-explorer-section">
+        <div class="roster-container">
+            <div class="roster-header">
+                <div>
+                    <span class="sub-badge">Live Clinical Explorer</span>
+                    <h2>Hospital Departments &amp; Medical Roster</h2>
+                    <p>Browse our specialized departments and book consultations with our medical specialists.</p>
+                </div>
+                <a href="appointment.html" class="btn btn-primary">Book Consultation Online</a>
+            </div>
+
+            <div class="roster-tabs-wrapper">
+                <div class="roster-tabs" role="tablist">
+                    <button class="roster-tab active" data-dept="general">🏥 General Medicine</button>
+                    <button class="roster-tab" data-dept="cardio">❤️ Cardiology</button>
+                    <button class="roster-tab" data-dept="pediatrics">👶 Pediatrics</button>
+                    <button class="roster-tab" data-dept="ortho">🦴 Orthopedics</button>
+                    <button class="roster-tab" data-dept="surgery">⚕️ Surgery</button>
+                </div>
+
+                <div class="roster-tab-content active" id="dept-general">
+                    <div class="dept-detail-grid">
+                        <div class="dept-text">
+                            <h3>General Medicine &amp; Primary Care</h3>
+                            <p>Our general practitioners handle routine checkups, chronic illness management (hypertension, diabetes), preventative care, and diagnostic assessments.</p>
+                            <div class="dept-meta-row">
+                                <span class="meta-tag">⏱️ 30 - 60 Min Consultation</span>
+                                <span class="meta-tag">📅 Mon - Sat (8:00 AM - 6:00 PM)</span>
+                                <span class="meta-tag">📍 Clinic Building, 1st Floor</span>
+                            </div>
+                            <div class="dept-actions">
+                                <a href="appointment.html" class="btn btn-primary">Schedule General Checkup</a>
+                                <a href="services.html" class="btn btn-outline">Explore Department Details</a>
+                            </div>
+                        </div>
+                        <div class="dept-visual">
+                            <img src="images/bed2.png" alt="General Medicine Consultation Room">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="roster-tab-content" id="dept-cardio" hidden>
+                    <div class="dept-detail-grid">
+                        <div class="dept-text">
+                            <h3>Cardiovascular &amp; Heart Care</h3>
+                            <p>Specialized care for heart conditions, including diagnostic ECG, echocardiograms, blood pressure monitoring, and cardiovascular therapy by senior cardiologists.</p>
+                            <div class="dept-meta-row">
+                                <span class="meta-tag">⏱️ 45 Min Specialist Visit</span>
+                                <span class="meta-tag">📅 Mon, Wed, Fri (9:00 AM - 5:00 PM)</span>
+                                <span class="meta-tag">📍 Cardiology Wing, 2nd Floor</span>
+                            </div>
+                            <div class="dept-actions">
+                                <a href="appointment.html" class="btn btn-primary">Book Cardiologist Visit</a>
+                                <a href="services.html" class="btn btn-outline">View Heart Services</a>
+                            </div>
+                        </div>
+                        <div class="dept-visual">
+                            <img src="images/surgery2.png" alt="Cardiology Diagnostic Center">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="roster-tab-content" id="dept-pediatrics" hidden>
+                    <div class="dept-detail-grid">
+                        <div class="dept-text">
+                            <h3>Pediatric &amp; Child Wellness</h3>
+                            <p>Compassionate care for infants, children, and young adolescents. Routine immunizations, developmental screenings, and emergency pediatric treatments.</p>
+                            <div class="dept-meta-row">
+                                <span class="meta-tag">⏱️ 30 Min Child Checkup</span>
+                                <span class="meta-tag">📅 Everyday (8:00 AM - 7:00 PM)</span>
+                                <span class="meta-tag">📍 Pediatric Center, Ground Floor</span>
+                            </div>
+                            <div class="dept-actions">
+                                <a href="appointment.html" class="btn btn-primary">Book Pediatric Consultation</a>
+                                <a href="services.html" class="btn btn-outline">Explore Pediatric Wing</a>
+                            </div>
+                        </div>
+                        <div class="dept-visual">
+                            <img src="images/ped1.png" alt="Pediatric Department">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="roster-tab-content" id="dept-ortho" hidden>
+                    <div class="dept-detail-grid">
+                        <div class="dept-text">
+                            <h3>Orthopedics &amp; Joint Rehabilitation</h3>
+                            <p>Treating bone fractures, sports injuries, joint disorders, and spine conditions with surgical and non-surgical orthopedic therapies.</p>
+                            <div class="dept-meta-row">
+                                <span class="meta-tag">⏱️ 45 Min Consultation</span>
+                                <span class="meta-tag">📅 Tue, Thu, Sat (9:00 AM - 4:00 PM)</span>
+                                <span class="meta-tag">📍 Orthopedic Wing, 2nd Floor</span>
+                            </div>
+                            <div class="dept-actions">
+                                <a href="appointment.html" class="btn btn-primary">Book Orthopedic Specialist</a>
+                                <a href="services.html" class="btn btn-outline">View Joint Care</a>
+                            </div>
+                        </div>
+                        <div class="dept-visual">
+                            <img src="images/surgery3.png" alt="Orthopedic Care">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="roster-tab-content" id="dept-surgery" hidden>
+                    <div class="dept-detail-grid">
+                        <div class="dept-text">
+                            <h3>Advanced Surgical Theaters</h3>
+                            <p>Modern sterile operating rooms handling elective and emergency general surgeries with minimally invasive laparoscopic equipment.</p>
+                            <div class="dept-meta-row">
+                                <span class="meta-tag">⏱️ Scheduled Procedures</span>
+                                <span class="meta-tag">📅 24/7 Emergency Surgery Support</span>
+                                <span class="meta-tag">📍 Surgical Center, 3rd Floor</span>
+                            </div>
+                            <div class="dept-actions">
+                                <a href="appointment.html" class="btn btn-primary">Consult Surgical Team</a>
+                                <a href="services.html" class="btn btn-outline">View Surgical Services</a>
+                            </div>
+                        </div>
+                        <div class="dept-visual">
+                            <img src="images/surgery.png" alt="Modern Operating Theater">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Services Section (ከ Service የተወሰዱ አኒሜሽን ያላቸው ካርዶች) -->
+    <section class="home-services-section">
+        <div class="section-heading-box">
+            <span class="sub-badge">Featured Departments</span>
+            <h2>Our Specialized Clinical Services</h2>
+            <p>Get a quick preview of our core healthcare departments equipped with modern medical technologies.</p>
+        </div>
+
+        <div class="interactive-services-grid">
+
+            <!-- Card 1: Surgery -->
+            <div class="interactive-card">
+                <div class="interactive-card-img">
+                    <img src="images/surgery.png" alt="Surgery Services">
+                    <span class="card-badge">Advanced Care</span>
+                </div>
+                <div class="interactive-card-content">
+                    <div class="card-icon-tag">🏥 Surgical Theater</div>
+                    <h3>Surgery Services</h3>
+                    <p>Advanced surgical operations performed in modern, sanitized theaters with skilled multidisciplinary teams.</p>
+                    <a href="services.html" class="interactive-link">View Department Details &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Card 2: Pediatrics -->
+            <div class="interactive-card">
+                <div class="interactive-card-img">
+                    <img src="images/ped1.png" alt="Pediatric Care">
+                    <span class="card-badge">Child Friendly</span>
+                </div>
+                <div class="interactive-card-content">
+                    <div class="card-icon-tag">👶 Child Health</div>
+                    <h3>Pediatric Care</h3>
+                    <p>Specialized medical care and compassionate attention for infants, children, and young adolescents.</p>
+                    <a href="services.html" class="interactive-link">View Department Details &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Card 3: Laboratory -->
+            <div class="interactive-card">
+                <div class="interactive-card-img">
+                    <img src="images/labratory.png" alt="Laboratory Diagnostics">
+                    <span class="card-badge">Fast &amp; Precise</span>
+                </div>
+                <div class="interactive-card-content">
+                    <div class="card-icon-tag">🔬 Diagnostics</div>
+                    <h3>Laboratory &amp; Diagnostics</h3>
+                    <p>Precise medical testing and quick diagnostic results supported by automated clinical lab technology.</p>
+                    <a href="services.html" class="interactive-link">View Department Details &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Card 4: Clean Bed & Inpatient -->
+            <div class="interactive-card">
+                <div class="interactive-card-img">
+                    <img src="images/bed1.png" alt="Inpatient Care">
+                    <span class="card-badge">24/7 Nursing</span>
+                </div>
+                <div class="interactive-card-content">
+                    <div class="card-icon-tag">🛏️ Inpatient Ward</div>
+                    <h3>Clean Bed &amp; Wards</h3>
+                    <p>Comfortable, sanitized patient rooms designed for peaceful rest and rapid recovery under round-the-clock care.</p>
+                    <a href="services.html" class="interactive-link">View Department Details &rarr;</a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Quick Interactive CTA -->
+        <div class="home-cta-interactive">
+            <div class="cta-text">
+                <h3>Ready to Consult With Our Medical Specialists?</h3>
+                <p>Appointments are confirmed promptly by our medical reception desk.</p>
+            </div>
+            <div class="cta-actions">
+                <a href="appointment.html" class="btn btn-primary pulse-btn">Book an Appointment Online</a>
+                <a href="admin-login.html" class="btn btn-admin-hero">🔐 Admin Portal</a>
+                <a href="tel:991" class="btn btn-secondary">Emergency: 991</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 AMRAN Hospital. All rights reserved. Your health is our mission.</p>
+    </footer>
+
+    <!-- Interactive Script for Tab Switching -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Interactive Department Tabs
+            const tabs = document.querySelectorAll(".roster-tab");
+            const contents = document.querySelectorAll(".roster-tab-content");
+
+            tabs.forEach(tab => {
+                tab.addEventListener("click", () => {
+                    const dept = tab.getAttribute("data-dept");
+                    tabs.forEach(t => t.classList.remove("active"));
+                    contents.forEach(c => {
+                        c.classList.remove("active");
+                        c.hidden = true;
+                    });
+
+                    tab.classList.add("active");
+                    const target = document.getElementById("dept-" + dept);
+                    if (target) {
+                        target.classList.add("active");
+                        target.hidden = false;
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

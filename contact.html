@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - AMRAN Hospital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="amran.css">
+    <link rel="stylesheet" href="cotact.css">
+    <link rel="stylesheet" href="site.css">
+    <script src="site.js" defer></script>
+</head>
+<body class="contact-page">
+
+    <!-- Header Navigation Bar -->
+        <header class="header">
+        <div class="logo">
+            <a href="welcome.html" aria-label="AMRAN Hospital home">
+                <img src="images/logo.jpg.png" alt="AMRAN Hospital Logo" onerror="this.src='images/logo.png'">
+            </a>
+        </div>
+        <nav class="navbar" id="site-navigation" aria-label="Main navigation">
+            <a href="welcome.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="appointment.html">Book Appointment</a>
+            <a href="contact.html" class="active">Contact</a>
+        </nav>
+        <div class="header-action">
+            <a href="admin-login.html" class="btn-nav-admin" title="Hospital Staff &amp; Administrator Login">🔐 Admin Login</a>
+            <a href="login.html" class="btn-nav-login">👤 Patient Login</a>
+        </div>
+    </header>
+
+    <!-- Page Header Banner -->
+    <section class="contact-hero">
+        <h1>Contact Us</h1>
+        <p>Feel free to reach out to us with any questions, appointments, or medical inquiries. Our friendly team is here to assist you.</p>
+    </section>
+
+    <!-- Main Content Section -->
+    <main class="container">
+        <div class="contact-grid">
+
+            <!-- Left: Contact Details Cards -->
+            <div class="info-panel">
+                
+                <!-- Email -->
+                <div class="info-card">
+                    <div class="info-icon">✉</div>
+                    <div class="info-content">
+                        <h3>Email Address</h3>
+                        <p>info@amranhospital.com</p>
+                        <p>support@amranhospital.com</p>
+                    </div>
+                </div>
+
+                <!-- Phone -->
+                <div class="info-card">
+                    <div class="info-icon">📞</div>
+                    <div class="info-content">
+                        <h3>Phone Numbers</h3>
+                        <p>Main Desk: (+251) 911-23451 9</p>
+                        <p>Appointments: (+251) 919-26262 6</p>
+                    </div>
+                </div>
+
+                <!-- Address -->
+                <div class="info-card">
+                    <div class="info-icon">📍</div>
+                    <div class="info-content">
+                        <h3>Hospital Location</h3>
+                        <span>🏠︎</span>
+                        <p>Bole </p>
+                        <p>City, State 12345</p>
+                    </div>
+                </div>
+
+                <!-- Hours -->
+                <div class="info-card">
+                    <div class="info-icon">⏰</div>
+                    <div class="info-content">
+                        <h3>Working Hours</h3>
+                        <p>OPD: Mon - Sat (8:00 AM - 8:00 PM)</p>
+                        <p>Inpatient & Emergency: 24/7 Available</p>
+                    </div>
+                </div>
+
+                <!-- Emergency Notice -->
+                <div class="emergency-banner">
+                    <h4>🚨 24/7 Emergency Line</h4>
+                    <p>Immediate ambulance & trauma support: <strong>991-HELP</strong></p>
+                </div>
+
+            </div>
+
+            <!-- Right: Interactive Contact Form -->
+            <div class="form-card">
+                <h2>Send Us a Message</h2>
+                <p class="form-subtitle">Fill out the form below and we will respond promptly.</p>
+
+                <form id="contactForm">
+                    
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="Dr. / Mr. / Ms. John Doe" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="john@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="department">Select Department / Service</label>
+                        <select id="department" required>
+                            <option value="" disabled selected>Choose a department...</option>
+                            <option value="pediatrics">Pediatric Care</option>
+                            <option value="surgery">Surgery Services</option>
+                            <option value="laboratory">Laboratory & Diagnostics</option>
+                            <option value="pharmacy">Pharmacy Services</option>
+                            <option value="inpatient">Clean Bed / Inpatient Care</option>
+                            <option value="general">General Inquiries</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" placeholder="How can we assist you with your health needs?" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Submit Message</button>
+
+                    <div id="successMsg" class="form-success-msg">
+                        ✓ Thank you! Your message has been received. We will contact you shortly.
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 AMRAN Hospital. All rights reserved. Your health is our mission.</p>
+    </footer>
+
+    <!-- Form Handler Script -->
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const submitBtn = this.querySelector('.btn-submit');
+            const successMsg = document.getElementById('successMsg');
+            
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+
+            setTimeout(() => {
+                submitBtn.textContent = 'Submit Message';
+                submitBtn.disabled = false;
+                successMsg.style.display = 'block';
+                this.reset();
+
+                setTimeout(() => {
+                    successMsg.style.display = 'none';
+                }, 5000);
+            }, 800);
+        });
+    </script>
+
+</body>
+</html>
